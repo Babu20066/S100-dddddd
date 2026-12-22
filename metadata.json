@@ -1,0 +1,10 @@
+{
+  "name": "Dec 12 2026 update s 100",
+  "description": "Next-Gen Library/Co-working Seat Management System with QR integration, Bulk Broadcasts, and Cloud Regi",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

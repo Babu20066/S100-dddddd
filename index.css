@@ -1,0 +1,1215 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
+}
+
+:root {
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-surface: rgba(255, 255, 255, 0.03);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --neon-brand: #0d9488;
+  --neon-glow: rgba(13, 148, 136, 0.4);
+
+  /* High-Definition Text Color Tokens */
+  --text-primary: #090d16;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+  --text-accent: #0d9488;
+  --text-gold: #b45309;
+}
+
+html.dark, html.theme-royal, html.theme-luxury, html.theme-dark {
+  color-scheme: dark;
+}
+
+html.light, html.theme-light, html.theme-standard {
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+  background-color: #f8fafc;
+  color: #090d16;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU hardware acceleration for smooth 60fps animations */
+.gpu-smooth {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.dark body, html.dark body {
+  background-color: #090d16;
+  color: #f8fafc;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-accent: #38bdf8;
+  --text-gold: #fbbf24;
+}
+
+/* Theme-Specific Text Color Tokens & Enforcements */
+.theme-royal, html.theme-royal {
+  --text-primary: #ffffff;
+  --text-secondary: #fef08a;
+  --text-muted: #cbd5e1;
+  --text-accent: #ffd700;
+  --text-gold: #d4af37;
+}
+
+.theme-luxury, html.theme-luxury {
+  --text-primary: #fffdf5;
+  --text-secondary: #fde68a;
+  --text-muted: #94a3b8;
+  --text-accent: #fbbf24;
+  --text-gold: #f59e0b;
+}
+
+.theme-dark, html.theme-dark {
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-accent: #38bdf8;
+  --text-gold: #fbbf24;
+}
+
+.theme-light, html.theme-light {
+  --text-primary: #090d16;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+  --text-accent: #0d9488;
+  --text-gold: #b45309;
+}
+
+.theme-standard, html.theme-standard {
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-accent: #0d9488;
+  --text-gold: #d97706;
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.1);
+  border-radius: 100vh;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Lightweight Surface Utilities (Zero Heavy GPU Blur Lag) */
+.glass {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Mobile Optimizations */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom Gradients */
+.bg-gradient-brand {
+  background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+.bg-gradient-royal {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+}
+
+.bg-gradient-luxury {
+  background: linear-gradient(135deg, #1c1917 0%, #0c0a09 100%);
+}
+
+/* Scanner UI Fixes */
+#universal-omni-scanner, #omni-activation-scanner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #000 !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+#universal-omni-scanner video, #omni-activation-scanner video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transform: scaleX(1); /* Ensure no mirroring issues unless needed */
+}
+
+/* Hide html5-qrcode's default UI elements if they interfere */
+#universal-omni-scanner img, #omni-activation-scanner img {
+  display: none !important;
+}
+
+#universal-omni-scanner #qr-shaded-region, #omni-activation-scanner #qr-shaded-region {
+  border-width: 40px !important;
+}
+
+/* Universal Clean Text Rendering: No artificial text shadows on white or black text */
+.text-black,
+.text-slate-900,
+.text-slate-950,
+.text-zinc-900,
+.text-zinc-950,
+.text-neutral-900,
+.text-neutral-950,
+.text-white,
+.text-slate-50,
+.text-slate-100,
+.dark-text-with-white-shadow,
+.white-text-with-black-shadow,
+.contrast-text-glow {
+  text-shadow: none !important;
+}
+
+/* YouTube-Style Shimmer Skeleton Animation Engine */
+@keyframes youtube-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer-base {
+  position: relative;
+  overflow: hidden;
+  background-size: 250% 100% !important;
+  animation: youtube-shimmer 1.6s infinite ease-in-out !important;
+}
+
+.skeleton-shimmer-light {
+  background: linear-gradient(90deg, #e2e8f0 0%, #f8fafc 25%, #e2e8f0 50%, #f8fafc 75%, #e2e8f0 100%);
+  background-size: 250% 100%;
+}
+
+.skeleton-shimmer-dark {
+  background: linear-gradient(90deg, #18181b 0%, #27272a 25%, #18181b 50%, #27272a 75%, #18181b 100%);
+  background-size: 250% 100%;
+}
+
+.skeleton-shimmer-royal {
+  background: linear-gradient(90deg, #001438 0%, #002866 25%, #001438 50%, #002866 75%, #001438 100%);
+  background-size: 250% 100%;
+}
+
+.skeleton-shimmer-luxury {
+  background: linear-gradient(90deg, #1c1917 0%, #2e2620 25%, #1c1917 50%, #2e2620 75%, #1c1917 100%);
+  background-size: 250% 100%;
+}
+
+/* Universal Dark & Light Contrast Protection */
+@media (prefers-color-scheme: light) {
+  .universal-text-contrast {
+    color: #0f172a !important;
+  }
+}
+
+/* AI-Powered Smart Auto-Contrast Engine Rules */
+[data-ai-contrast-adjusted="true"] {
+  transition: color 0.15s ease-in-out;
+  text-rendering: optimizeLegibility;
+}
+
+/* Intelligent Background to Text Contrast Defaults */
+/* Light surfaces guarantee dark, ultra-crisp text */
+.bg-white,
+.bg-slate-50,
+.bg-slate-100,
+.bg-slate-200,
+.bg-zinc-100,
+.bg-neutral-100,
+.bg-gray-100 {
+  --auto-text-color: #090d16;
+}
+
+/* Dark surfaces guarantee high-visibility crisp white text */
+.bg-black,
+.bg-slate-900,
+.bg-slate-950,
+.bg-zinc-900,
+.bg-zinc-950,
+.bg-neutral-900,
+.bg-neutral-950,
+.bg-gray-900,
+.bg-gray-950,
+.bg-navy-950 {
+  --auto-text-color: #ffffff;
+}
+
+/* Bright yellow / amber / cyan buttons and badges guarantee high-contrast dark text */
+button[class*="bg-amber-300"],
+button[class*="bg-amber-400"],
+button[class*="bg-yellow-300"],
+button[class*="bg-yellow-400"],
+button[class*="bg-cyan-300"],
+button[class*="bg-cyan-400"],
+span[class*="bg-yellow-300"],
+span[class*="bg-yellow-400"],
+span[class*="bg-amber-300"],
+span[class*="bg-amber-400"],
+span[class*="bg-cyan-300"],
+span[class*="bg-cyan-400"] {
+  color: #090d16 !important;
+}
+
+/* Dark badges and buttons guarantee crisp light text */
+button[class*="bg-slate-900"],
+button[class*="bg-slate-950"],
+button[class*="bg-zinc-900"],
+button[class*="bg-black"],
+span[class*="bg-slate-900"],
+span[class*="bg-slate-950"],
+span[class*="bg-black"] {
+  color: #ffffff !important;
+}
+
+/* High-Legibility Typography Enhancers */
+.high-contrast-text {
+  text-rendering: optimizeLegibility !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+.text-crisp-dark {
+  color: #090d16 !important;
+}
+
+.text-crisp-white {
+  color: #ffffff !important;
+}
+
+.text-crisp-gold {
+  color: #d4af37 !important;
+}
+
+.text-crisp-amber {
+  color: #f59e0b !important;
+}
+
+/* ==========================================================================
+   CLEAN RESPONSIVE LAYOUT CONTAINER (ZERO CLIPPING, ZERO BROKEN MODALS/INPUTS)
+   ========================================================================== */
+#main-app-content-container {
+  padding-left: clamp(8px, 2vw, 18px);
+  padding-right: clamp(8px, 2vw, 18px);
+  padding-top: clamp(8px, 1.5vw, 14px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+#main-app-content-container > * {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Preserve safe-area bottom clearance without overriding component grid gaps */
+@media (max-width: 420px) {
+  #main-app-content-container {
+    padding-bottom: max(5.75rem, calc(5rem + env(safe-area-inset-bottom, 0px)));
+  }
+}
+
+/* ==========================================================================
+   OPTIMIZED VIEW MODE: DYNAMIC CSS GRID & HIGH DENSITY (ZERO CLIPPING)
+   ========================================================================== */
+#main-app-content-container[data-optimized-view="true"],
+#main-app-content-container.optimized-view-mode {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  align-items: start !important;
+  transition: max-width 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Zero clipping guarantee on all direct children in optimized view */
+#main-app-content-container[data-optimized-view="true"] > *,
+#main-app-content-container.optimized-view-mode > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Top bars span full width of the CSS grid */
+#main-app-content-container[data-optimized-view="true"] > .col-span-full,
+#main-app-content-container.optimized-view-mode > .col-span-full {
+  grid-column: 1 / -1 !important;
+}
+
+/* Balanced padding refinement in optimized view mode */
+#main-app-content-container[data-optimized-view="true"] .p-8 {
+  padding: clamp(12px, 2vw, 20px);
+}
+
+/* Prevent badge and code clipping */
+#main-app-content-container[data-optimized-view="true"] span[class*="rounded"],
+#main-app-content-container[data-optimized-view="true"] div[class*="badge"] {
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   90 FPS & 120 FPS ULTRA REFRESH RATE ZERO-LAG HARDWARE PIPELINE
+   ========================================================================== */
+html, body {
+  touch-action: auto;
+  -webkit-touch-callout: none;
+  /* scroll-behavior auto ensures 100% GPU compositor native 60-120fps scrolling without JS/engine interpolation jank */
+  scroll-behavior: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* GPU Hardware Layer Promotion to prevent layout & repaint thrashing */
+.fps-90-pipeline, .gpu-layer {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* High Refresh-rate list rendering with CSS containment */
+.fast-render-list {
+  contain: content;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 72px;
+}
+
+/* Fast render card for high-density cards & lists */
+.fast-render-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 140px;
+  contain: layout style paint;
+}
+
+/* Zero input delay for buttons and interactive controls */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Smooth high-speed transitions */
+.transition-smooth-90fps {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 150ms;
+}
+
+/* ==========================================================================
+   STABLE DISPLAY STYLES (No aggressive global style stripping)
+   ========================================================================== */
+
+/* Fast scrolling optimization with GPU compositing */
+.scroll-gpu-contain {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  contain: layout paint;
+  scroll-behavior: auto !important;
+}
+
+/* System Health & Speed Turbo Acceleration */
+.turbo-gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Instant-response active tap effect for snappy feel without layout reflow */
+button:active:not(:disabled),
+a:active:not([aria-disabled="true"]) {
+  transform: scale(0.985);
+  transition: transform 60ms ease-out;
+}
+
+/* ==========================================================================
+   20:9 MOBILE ASPECT RATIO STANDARD (HEIGHT 20 : WIDTH 9) & ERGONOMIC PADDING
+   ========================================================================== */
+.viewport-20-9-frame {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+
+@media (max-width: 480px) {
+  .viewport-20-9-frame {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}
+
+/* 20:9 Standard Thumb Reach & Safe-Area Padding (Streamlined minimal whitespace) */
+.pad-20-9-standard {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.375rem;
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .pad-20-9-standard {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* 20:9 Compact Advance Dashboard Padding (Ultra-minimal whitespace for maximum data visibility) */
+.pad-20-9-compact {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  padding-top: 0.25rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+  .pad-20-9-compact {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-top: 0.375rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Zero-Lag Composite acceleration */
+.ultra-smooth-engine {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* GPU Accelerated Tables & Complex Lists */
+table {
+  border-collapse: separate;
+}
+
+/* Optimize smooth scrolling and restore full fluid page pan/scroll */
+main, [role="main"], .overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: auto;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y !important;
+  overscroll-behavior-x: contain;
+}
+
+/* Off-screen rendering skip for long dashboard stacks & tables */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+}
+
+.cv-auto-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
+}
+
+/* ==========================================================================
+   NATIVE RECEIPT PRINT PORTAL (ZERO CLIPPING, ZERO MODAL BACKDROP BLEED)
+   ========================================================================== */
+#print-root-portal {
+  display: none;
+}
+
+@media print {
+  body.printing-receipt-portal > *:not(#print-root-portal) {
+    display: none !important;
+  }
+
+  .no-print,
+  [data-no-print="true"],
+  [data-hide-on-keyboard="true"],
+  #s100-scroll-top-btn,
+  body:not(.printing-receipt-portal) aside,
+  body:not(.printing-receipt-portal) nav,
+  body:not(.printing-receipt-portal) header,
+  body:not(.printing-receipt-portal) footer {
+    display: none !important;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body,
+  #root,
+  #root > div,
+  main,
+  #main-app-content-container {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body:not(.printing-receipt-portal) #main-app-content-container {
+    display: block !important;
+    padding: 4mm !important;
+  }
+
+  table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #print-root-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  #print-root-portal > *,
+  #print-root-portal #receipt-printable-area,
+  #print-root-portal #vault-print-sheet-area {
+    width: 100% !important;
+    max-width: 196mm !important;
+    margin: 0 auto !important;
+    padding: 12px 16px !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    overflow: visible !important;
+    max-height: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #print-root-portal.print-portal-format-thermal {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 auto !important;
+  }
+
+  #print-root-portal.print-portal-format-thermal #receipt-printable-area {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    min-width: 74mm !important;
+    padding: 6px !important;
+    font-size: 9.5px !important;
+    border-width: 1.5px !important;
+  }
+}
+
+/* ============================================================================
+   CINEMATIC SCI-FI TYPOGRAPHY & GPU-COMPOSITED MOTION UTILITIES
+   ============================================================================ */
+.font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-sans-modern {
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+}
+
+@keyframes scifi-scanline {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 0.75; }
+  88% { opacity: 0.75; }
+  100% { transform: translateY(600%); opacity: 0; }
+}
+
+@keyframes scifi-orbital-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scifi-orbital-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes scifi-shimmer-x {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes scifi-pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 0.9; }
+}
+
+.scifi-scanline-beam {
+  animation: scifi-scanline 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.scifi-orbital-cw {
+  animation: scifi-orbital-cw 22s linear infinite;
+}
+
+.scifi-orbital-ccw {
+  animation: scifi-orbital-ccw 16s linear infinite;
+}
+
+.scifi-orbital-fast {
+  animation: scifi-orbital-cw 9s linear infinite;
+}
+
+.scifi-shimmer-sweep {
+  animation: scifi-shimmer-x 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.scifi-pulse-ring {
+  animation: scifi-pulse-ring 2.6s ease-in-out infinite;
+}
+
+.scifi-hud-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.scifi-hud-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(13, 148, 136, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ============================================================================
+   MECHA MECHANICAL TRANSFORMATION UTILITIES (GPU-COMPOSITED 60FPS)
+   ============================================================================ */
+@keyframes mecha-radar-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mecha-energy-sweep {
+  0% { transform: translateX(-110%); opacity: 0; }
+  25% { opacity: 0.9; }
+  75% { opacity: 0.9; }
+  100% { transform: translateX(210%); opacity: 0; }
+}
+
+@keyframes mecha-core-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes cyber-scan {
+  0% { transform: translateY(0%); opacity: 0.15; }
+  50% { opacity: 0.85; }
+  100% { transform: translateY(320px); opacity: 0.15; }
+}
+
+.mecha-perspective {
+  perspective: 1200px;
+}
+
+.mecha-radar-spin {
+  animation: mecha-radar-rotate 18s linear infinite;
+}
+
+.mecha-radar-spin-rev {
+  animation: mecha-radar-rotate 26s linear infinite reverse;
+}
+
+.mecha-energy-sweep {
+  animation: mecha-energy-sweep 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mecha-core-breathe {
+  animation: mecha-core-breathe 3.2s ease-in-out infinite;
+}
+
+.mecha-chamfer {
+  clip-path: polygon(
+    14px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0% calc(100% - 14px),
+    0% 14px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scifi-scanline-beam,
+  .scifi-orbital-cw,
+  .scifi-orbital-ccw,
+  .scifi-orbital-fast,
+  .scifi-shimmer-sweep,
+  .scifi-pulse-ring,
+  .mecha-radar-spin,
+  .mecha-radar-spin-rev,
+  .mecha-energy-sweep,
+  .mecha-core-breathe {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   LIVE SETTINGS MENU: TEXT STYLE, WEIGHT, TRACKING, DENSITY, CONTRAST & MOTION
+   ============================================================================ */
+html[data-font-style] body {
+  font-family: var(--app-font-family, 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif);
+}
+
+html[data-font-style="MONO"] .font-display,
+html[data-font-style="MONO"] h1,
+html[data-font-style="MONO"] h2,
+html[data-font-style="MONO"] h3,
+html[data-font-style="MONO"] h4 {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html[data-font-style="CLASSIC"] .font-display,
+html[data-font-style="CLASSIC"] h1,
+html[data-font-style="CLASSIC"] h2,
+html[data-font-style="CLASSIC"] h3,
+html[data-font-style="CLASSIC"] h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+html[data-font-style="DISPLAY"] body,
+html[data-font-style="DISPLAY"] .font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+html[data-text-weight="BOLD"] body {
+  font-weight: 600;
+}
+
+html[data-letter-spacing="TIGHT"] body {
+  letter-spacing: -0.025em;
+}
+
+html[data-letter-spacing="WIDE"] body {
+  letter-spacing: 0.03em;
+}
+
+html[data-ui-density="COMPACT"] #main-app-content-container {
+  padding-left: clamp(4px, 1vw, 10px);
+  padding-right: clamp(4px, 1vw, 10px);
+}
+
+html[data-ui-density="SPACIOUS"] #main-app-content-container {
+  padding-left: clamp(12px, 2.5vw, 24px);
+  padding-right: clamp(12px, 2.5vw, 24px);
+}
+
+html[data-high-contrast="true"] {
+  filter: contrast(1.08);
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Performance Engine Runtime Flags */
+html.perf-lite-blur [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* NOTE: Never apply CSS transform on #main-app-content-container because transform creates a containing block that traps position:fixed modals and breaks position:sticky */
+html.perf-gpu-boost #main-app-content-container {
+  isolation: isolate;
+}
+
+/* ==========================================================================
+   DIAMOND FULL-WIDTH ACTIVATION FORM + OPTIONAL TOGGLEABLE SHINE EFFECT
+   ========================================================================== */
+@keyframes diamondShineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.diamond-form-shell {
+  position: relative;
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 12px 38px -12px rgba(14, 165, 233, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.dark .diamond-form-shell {
+  border-color: rgba(125, 211, 252, 0.35);
+  box-shadow:
+    0 16px 46px -14px rgba(6, 182, 212, 0.28),
+    inset 0 1px 0 rgba(224, 242, 254, 0.16);
+}
+
+.diamond-shine-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.24) 45%,
+    rgba(186, 230, 253, 0.44) 50%,
+    rgba(255, 255, 255, 0.22) 55%,
+    transparent 76%
+  );
+  animation: diamondShineSweep 4.6s ease-in-out infinite;
+  z-index: 2;
+}
+
+.diamond-header-facet {
+  background: linear-gradient(125deg, #0f172a 0%, #0e7490 42%, #1d4ed8 76%, #0f172a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.diamond-header-facet.diamond-shine-active::after {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: radial-gradient(circle at 22% 18%, rgba(224, 242, 254, 0.38) 0%, transparent 45%),
+              radial-gradient(circle at 82% 80%, rgba(165, 243, 252, 0.28) 0%, transparent 48%);
+  z-index: 1;
+}
+
+/* ==========================================================================
+   CHAMAKDAR SPRINKLER OFFICIAL RECEIPT FOIL & SPARKLE EFFECTS (SCREEN & PRINT)
+   ========================================================================== */
+@keyframes receiptChamakSweep {
+  0% {
+    transform: translateX(-145%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  52% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translateX(245%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes receiptSprinklerTwinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.receipt-chamakdar-shell {
+  position: relative;
+  isolation: isolate;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.10) 0%, transparent 32%),
+    radial-gradient(circle at 92% 14%, rgba(56, 189, 248, 0.11) 0%, transparent 34%),
+    radial-gradient(circle at 86% 90%, rgba(250, 204, 21, 0.10) 0%, transparent 34%),
+    radial-gradient(circle at 8% 88%, rgba(16, 185, 129, 0.09) 0%, transparent 30%);
+}
+
+.receipt-chamakdar-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.28) 44%,
+    rgba(253, 230, 138, 0.42) 49%,
+    rgba(165, 243, 252, 0.34) 53%,
+    rgba(255, 255, 255, 0.22) 57%,
+    transparent 76%
+  );
+  animation: receiptChamakSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  z-index: 1;
+}
+
+.receipt-chamakdar-ribbon {
+  background: linear-gradient(
+    90deg,
+    #4f46e5 0%,
+    #06b6d4 20%,
+    #fbbf24 42%,
+    #fef08a 50%,
+    #f59e0b 58%,
+    #10b981 80%,
+    #4f46e5 100%
+  );
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.receipt-sprinkler-overlay {
+  animation: receiptSprinklerTwinkle 3.2s ease-in-out infinite;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+@media print {
+  .receipt-chamakdar-shell::before {
+    animation: none !important;
+    opacity: 0.18 !important;
+    transform: none !important;
+  }
+  .receipt-sprinkler-overlay {
+    animation: none !important;
+    opacity: 0.85 !important;
+  }
+}
+
+/* ==========================================================================
+   GLOSSY CHAMAKILA CARD SURFACES (DAILY TASKS & MEMBER PORTAL)
+   ========================================================================== */
+@keyframes chamakilaSweep {
+  0% {
+    transform: translateX(-135%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.52;
+  }
+  55% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(235%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.chamakila-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.chamakila-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.16) 47%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.14) 53%,
+    transparent 70%
+  );
+  transform: translateX(-135%) skewX(-20deg);
+  opacity: 0;
+  z-index: 1;
+}
+
+/* Single smooth sheen pass on pointer hover instead of 30+ continuous infinite GPU loops */
+@media (hover: hover) {
+  .chamakila-card:hover::after {
+    animation: chamakilaSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+}
+
+/* Crisp static luminous sheen on active cards with zero per-frame GPU cost */
+.chamakila-card-active {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+.chamakila-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chamakila-card:hover::after,
+  .chamakila-card-active::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+html[data-reduce-motion="true"] .chamakila-card:hover::after,
+html[data-reduce-motion="true"] .chamakila-card-active::after,
+html[data-performance-view="true"] .chamakila-card:hover::after,
+html[data-performance-view="true"] .chamakila-card-active::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+/* True Performance View GPU relief for low-end mobile devices */
+html[data-performance-view="true"] *,
+html[data-performance-view="true"] *::before,
+html[data-performance-view="true"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep sticky bottom dock & sync strip out of the way while typing on a mobile soft keyboard */
+@media (max-width: 1023px) {
+  html[data-keyboard-open="true"] [data-hide-on-keyboard="true"] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(16px);
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
+  }
+}
+
+

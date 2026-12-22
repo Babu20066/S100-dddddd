@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <script>
+      (function () {
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event && event.reason;
+          var msg = reason && (reason.message || String(reason));
+          if (typeof msg === 'string' && msg.indexOf('WebSocket closed without opened') !== -1) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
+        var OrigWebSocket = window.WebSocket;
+        if (typeof OrigWebSocket === 'function') {
+          var PatchedWebSocket = function (url, protocols) {
+            var isViteWs =
+              protocols === 'vite-hmr' ||
+              protocols === 'vite-ping' ||
+              (Array.isArray(protocols) && (protocols.indexOf('vite-hmr') !== -1 || protocols.indexOf('vite-ping') !== -1)) ||
+              (typeof url === 'string' && url.indexOf('token=') !== -1 && !protocols);
+            if (isViteWs) {
+              var dummy = {
+                url: url || '',
+                readyState: 1,
+                protocol: typeof protocols === 'string' ? protocols : 'vite-hmr',
+                extensions: '',
+                bufferedAmount: 0,
+                binaryType: 'blob',
+                onopen: null,
+                onerror: null,
+                onclose: null,
+                onmessage: null,
+                send: function () {},
+                close: function () { this.readyState = 3; },
+                addEventListener: function (type, cb) {
+                  if (type === 'open' && typeof cb === 'function') {
+                    setTimeout(function () { try { cb({ type: 'open' }); } catch (e) {} }, 10);
+                  }
+                },
+                removeEventListener: function () {},
+                dispatchEvent: function () { return true; }
+              };
+              setTimeout(function () {
+                if (typeof dummy.onopen === 'function') {
+                  try { dummy.onopen({ type: 'open' }); } catch (e) {}
+                }
+              }, 10);
+              return dummy;
+            }
+            return protocols !== undefined ? new OrigWebSocket(url, protocols) : new OrigWebSocket(url);
+          };
+          PatchedWebSocket.prototype = OrigWebSocket.prototype;
+          PatchedWebSocket.CONNECTING = OrigWebSocket.CONNECTING;
+          PatchedWebSocket.OPEN = OrigWebSocket.OPEN;
+          PatchedWebSocket.CLOSING = OrigWebSocket.CLOSING;
+          PatchedWebSocket.CLOSED = OrigWebSocket.CLOSED;
+          window.WebSocket = PatchedWebSocket;
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Remix 13 nov  form update</title>
+    <meta name="description" content="Next-Gen Library/Co-working Seat Management System with QR integration, Bulk Broadcasts, and Cloud Regi" />
+    <meta property="og:title" content="Remix 13 nov  form update" />
+    <meta property="og:description" content="Next-Gen Library/Co-working Seat Management System with QR integration, Bulk Broadcasts, and Cloud Regi" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Super100" />
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0d9488">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body, #root { height: 100%; width: 100%; max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
+      body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-overflow-scrolling: touch; }
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.2); border-radius: 10px; }
+    </style>
+    <script>
+      // Immediate pre-mount theme application to prevent contrast flicker
+      (function() {
+        try {
+          var saved = localStorage.getItem('s100_app_theme') || 'ROYAL';
+          var root = document.documentElement;
+          var isDark = saved === 'DARK' || saved === 'LUXURY' || saved === 'ROYAL';
+          if (isDark) {
+            root.classList.add('dark');
+            root.classList.remove('light');
+          } else {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          }
+          root.classList.remove('theme-royal', 'theme-luxury', 'theme-dark', 'theme-light', 'theme-standard');
+          root.classList.add('theme-' + saved.toLowerCase());
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
